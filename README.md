@@ -1,5 +1,7 @@
 # PS5 Portal High Bitrate
 
+![Temporary relay flow diagram](assets/relay-flow.svg)
+
 ## Update — October 21, 2026
 
 The Raspberry Pi 4 Model B setup is now working on my own system! With my Mac switched off, I tested smooth gameplay through the Ethernet-connected Pi using the 100 Mbps profile. I also successfully tested automatic startup and a fresh Portal connection after rebooting the Pi. The code and setup instructions are on GitHub.
