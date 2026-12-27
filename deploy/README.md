@@ -35,11 +35,19 @@ checkout with an OpenRC service, which stays disabled until you've tested. Run t
 PVE host shell:
 
 ```sh
-wget -qO- https://github.com/atameric/ps5-portal-high-bitrate/archive/refs/heads/main.tar.gz | tar xz
-bash ps5-portal-high-bitrate-main/deploy/pve/create-lxc.sh
+wget -q https://github.com/atameric/ps5-portal-high-bitrate/releases/download/v0.3.0-preview.3/ps5-portal-high-bitrate-v0.3.0-preview.3.zip &&
+  echo '1a82e549e8b3b57c2bb72c6791bf4682cca8ee22acbb8f485afff45ddb493f95  ps5-portal-high-bitrate-v0.3.0-preview.3.zip' | sha256sum -c - &&
+  python3 -m zipfile -e ps5-portal-high-bitrate-v0.3.0-preview.3.zip . &&
+  bash ps5-portal-high-bitrate-v0.3.0-preview.3/deploy/pve/create-lxc.sh
 # Options: CTID=215 BRIDGE=vmbr0 VLAN= NET_IP=192.168.1.215/24 GATEWAY=192.168.1.1
 #          ROOTFS_STORAGE=local-lvm CORES=1 MEMORY=384 SWAP=256 DISK_GB=2
 ```
+
+This downloads the immutable `v0.3.0-preview.3` release ZIP instead of the mutable
+main-branch archive and verifies it against the SHA-256 digest published with that
+release before extraction or execution. The digest is copied into these instructions,
+so replacing the release's checksum file cannot silently approve a changed archive.
+If verification fails, the chained command stops before the installer can run.
 
 Then, inside the CT (`pct enter <CTID>`):
 
